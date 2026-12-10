@@ -1,8 +1,6 @@
 using CustomData.Data;
-using CustomData.Data.Northwind;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,12 +8,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 builder.Services.AddDevExpressBlazor();
-builder.Services.AddEntityFrameworkSqlite();
-builder.Services.AddDbContextFactory<NorthwindContext>((sp, options) => {
-    var env = sp.GetRequiredService<IWebHostEnvironment>();
-    var dbPath = Path.Combine(env.ContentRootPath, "Northwind.db");
-    options.UseSqlite("Data Source=" + dbPath);
-});
 builder.Services.AddHttpClient<HttpClient>(ConfigureHttpClient);
 builder.Services.AddScoped<HttpClient>(serviceProvider => serviceProvider.GetService<IHttpClientFactory>().CreateClient());
 static void ConfigureHttpClient(HttpClient httpClient) {

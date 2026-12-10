@@ -8,7 +8,6 @@
   <ItemGroup>
     <PackageReference Include="DevExpress.Blazor" Version="26.1.*-*" />
     <PackageReference Include="DevExtreme.AspNet.Data" Version="5.1.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="wwwroot\images\" />
